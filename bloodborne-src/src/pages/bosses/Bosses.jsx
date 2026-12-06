@@ -1,15 +1,12 @@
 import { useContext, useEffect, useRef } from "react";
 import { SaveContext } from "../../context/context";
 import { invoke } from "@tauri-apps/api/core";
-import { ImagesContext } from "../../context/imagesContext";
 import Boss from "./Boss";
 
 function Bosses() {
   const { save, setSave } = useContext(SaveContext);
   const { bosses } = save;
   const scrollDiv = useRef(null);
-
-  const { images } = useContext(ImagesContext);
 
   function isDead(boss) {
     const flag = boss.flags.find((f) => f._comment !== "mp");
@@ -60,31 +57,19 @@ function Bosses() {
   }, [scrollDiv]); // Correct scroll
 
   return (
-    <div
-      ref={scrollDiv}
-      style={{
-        gridColumn: "2/4",
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gridAutoRows: "50px",
-        gap: "0.8rem 5rem",
-        placeItems: "center",
-        padding: "1.5rem",
-        fontSize: "1.5rem",
-        background: `url(${images.backgrounds["statsBg.png"].src})`,
-        backgroundSize: "cover",
-        overflowY: "auto",
-      }}
-    >
-      {bosses.map((x, i) => {
-        return (
-          <Boss
-            key={x.name}
-            boss={x}
-            onChange={async (e, alive) => await handleChange(e, alive, i)}
-          />
-        );
-      })}
+    <div className="bb-page container">
+      <h3>Bosses</h3>
+      <div ref={scrollDiv} className="bb-bosses-grid">
+        {bosses.map((x, i) => {
+          return (
+            <Boss
+              key={x.name}
+              boss={x}
+              onChange={async (e, alive) => await handleChange(e, alive, i)}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }

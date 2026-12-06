@@ -3,7 +3,6 @@ import { useContext, useState } from "react";
 import { SaveContext } from "../../context/context";
 import Stat from "../../components/Stat";
 import { invoke } from "@tauri-apps/api/core";
-import { ImagesContext } from "../../context/imagesContext";
 import Playtime from "./Playtime";
 import { represent } from "../../utils/playtime";
 import CharacterInfo from "./CharacterInfo";
@@ -24,40 +23,11 @@ function Character() {
     save.position.coordinates,
   );
 
-  const { images } = useContext(ImagesContext);
-
   return (
-    <div
-      style={{
-        gridColumn: "2/4",
-        display: "grid",
-        gridTemplateRows: "minmax(370px, 60vh) min-content",
-        gap: "5rem",
-        alignContent: "center",
-        alignItems: "center",
-        justifyContent: "center",
-        background: `url(${images.backgrounds["statsBg.png"].src})`,
-        backgroundSize: "cover",
-        position: "relative",
-      }}
-    >
-      <div
-        style={{
-          overflowY: "auto",
-          overflowX: "hidden",
-          height: "100%",
-          paddingBottom: "2px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            width: "100%",
-            borderBottom: "1px solid rgb(107, 95, 73)",
-          }}
-        >
+    <div className="bb-page container">
+      <h3>Character</h3>
+      <div>
+        <div className="bb-row">
           <label htmlFor="username">Name:</label>
           <input
             id="username"
@@ -73,19 +43,10 @@ function Character() {
               width: "17ch",
               padding: "5px",
               textAlign: "right",
-              background: "none",
             }}
           />
         </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            width: "100%",
-            borderBottom: "1px solid rgb(107, 95, 73)",
-          }}
-        >
+        <div className="bb-row">
           <span>Death Count:</span>
           <span style={{ fontSize: 16, paddingRight: 5 }}>
             {save.death_count}
@@ -127,20 +88,8 @@ function Character() {
         </div>
       </div>
       {/* Buttons */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-evenly",
-          justifySelf: "center",
-          width: "100%",
-        }}
-      >
+      <div className="buttons">
         <button
-          className="btn-underline"
-          style={{
-            position: "relative",
-            padding: "0 1rem",
-          }}
           onClick={() => {
             setEditedStats(JSON.parse(JSON.stringify(save.stats)));
             setEditedPlaytime(save.playtime);
@@ -152,11 +101,7 @@ function Character() {
         </button>
 
         <button
-          className="btn-underline"
-          style={{
-            position: "relative",
-            padding: "0 1rem",
-          }}
+          className="colored"
           onClick={async () => {
             try {
               // Only write stats that changed, rewriting untouched ones can alter the save (#14)

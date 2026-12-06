@@ -8,19 +8,17 @@ const CONDITIONS = {
   openFoes: "ATK vs open foes",
 };
 
-// Side panel on the right of the Gems screen
+// Stats panel below the gems (Robledo stacked panel, not an overlay)
 const panelStyle = {
-  position: "absolute",
-  right: 0,
-  height: "100%",
   flexShrink: 0,
   overflowY: "auto",
   padding: "1.5rem 1.2rem",
-  borderLeft: "1px solid #6b5f49",
-  background: "rgba(0, 0, 0, 0.8)",
+  marginTop: "1.5rem",
+  width: "100%",
+  borderTop: "1px solid #3a3d42",
+  background: "#222327",
   fontFamily: "monospace",
   fontSize: 17,
-  zIndex: 990,
 };
 
 const signed = (n) => (n >= 0 ? `+${n}` : `${n}`);
@@ -93,7 +91,7 @@ function WeaponStatsTable({ article, hidden = false }) {
   if (error) {
     return (
       <div style={style}>
-        <p style={{ color: "#b84a4a" }}>{String(error)}</p>
+        <p style={{ color: "#e74c3c" }}>{String(error)}</p>
       </div>
     );
   }
@@ -109,7 +107,7 @@ function WeaponStatsTable({ article, hidden = false }) {
     <div style={style}>
       <table style={{ borderCollapse: "collapse", whiteSpace: "nowrap" }}>
         <thead>
-          <tr style={{ borderBottom: "1px solid #6b5f49" }}>
+          <tr style={{ borderBottom: "1px solid #3a3d42" }}>
             <th style={{ textAlign: "left", paddingRight: "1.2rem" }}>Stat</th>
             <th style={{ textAlign: "right" }}>Before</th>
             <th style={{ padding: "0 0.6rem" }}></th>
@@ -122,7 +120,7 @@ function WeaponStatsTable({ article, hidden = false }) {
             const b = after[label] ?? "-";
             const changed = String(a) !== String(b);
             return (
-              <tr key={label} style={{ borderBottom: "1px solid #6b5f4955" }}>
+              <tr key={label} style={{ borderBottom: "1px solid #3a3d4255" }}>
                 <td style={{ whiteSpace: "pre", paddingRight: "1.2rem" }}>
                   {label}
                 </td>

@@ -28,18 +28,10 @@ function Teleport({ setSave, setEditedCoordinates }) {
   }
 
   return (
-    <div
-      style={{
-        fontSize: "25px",
-        marginTop: "5px",
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
+    <div className="bb-char-row">
       <span>Teleport:</span>
       <div
         style={{
-          fontSize: "25px",
           display: "flex",
           gap: "5px",
         }}

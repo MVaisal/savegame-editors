@@ -74,23 +74,64 @@ function Nav({ setLoading, setSave, save }) {
   }
 
   return (
-    <nav className="nav">
-      <button id="openSave" onClick={readFile}>
-        Open
-      </button>
-      <span>{name}</span>
-      <button disabled={save == null ? true : false} onClick={saveChanges}>
-        Save
-      </button>
-      {import.meta.env.VITE_WEB && (
-        <button
-          disabled={save == null ? true : false}
-          onClick={() => dialog.downloadBackup?.()}
-        >
-          Backup
-        </button>
-      )}
-    </nav>
+    <header id="header">
+      <div className="wrapper">
+        <div id="header-top">
+          <div className="row">
+            <h1>
+              Savegame Editor for Bloodborne{" "}
+              <small>web port &mdash; savegame-editors</small>
+            </h1>
+            <div className="text-right header-buttons">
+              by{" "}
+              <a
+                href="https://github.com/Noxde/Bloodborne-save-editor"
+                target="_blank"
+                rel="noreferrer"
+                className="author"
+              >
+                Noxde
+              </a>
+              <a
+                href="https://github.com/MVaisal/savegame-editors"
+                target="_blank"
+                rel="noreferrer"
+                className="button"
+              >
+                See on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+        <div id="toolbar">
+          <div className="row">
+            <div className="header-buttons">
+              <button id="openSave" onClick={readFile}>
+                Open
+              </button>
+              <span className="file-name">{name}</span>
+            </div>
+            <div>
+              <button
+                className="colored"
+                disabled={save == null ? true : false}
+                onClick={saveChanges}
+              >
+                Save changes
+              </button>
+              {import.meta.env.VITE_WEB && (
+                <button
+                  disabled={save == null ? true : false}
+                  onClick={() => dialog.downloadBackup?.()}
+                >
+                  Backup
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }
 

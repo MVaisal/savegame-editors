@@ -1,90 +1,182 @@
+/* Bloodborne web editor — presentation layer in the Marc Robledo
+   savegame-editors style (see ../savegame-editor.css):
+   Open Sans, dark #141518 page, #2c2f34 panels, flat #4c4f53 buttons
+   with #40a2c9 primary, #191919 inputs with #41d5ff focus.
+   Only presentation lives here: no invoke dispatch, routing or
+   save handling is defined in this file. */
+
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700,800');
+
 html {
   height: 100%;
 }
 
 body {
-  margin: 0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  margin: 120px 0 40px;
+  font: 14px 'Open Sans', sans-serif;
+  cursor: default;
+  background-color: #141518;
+  color: #f2f2f2;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   height: 100%;
 }
 
 a {
-  text-decoration: none;
-  color: #dbd9d5;
+  color: #41d5ff;
 }
 
 button {
+  font-family: inherit;
+  font-size: 100%;
+  min-width: 120px;
+  border-radius: 3px;
+  border: 0;
+  padding: 8px 16px;
+  margin: 0 5px;
+  background-color: #4c4f53;
+  color: white;
+  transition: background-color 0.15s;
+  box-sizing: border-box;
   cursor: pointer;
-  background: none;
-  border: none;
-  font-family: "Reim";
-  color: #dbd9d5;
-  font-size: clamp(18px, calc(18px + 1vw), 30px);
-
-  &:active {
-    opacity: 0.7;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
 }
 
+button:hover {
+  cursor: pointer;
+  background-color: #6e7177;
+}
+
+button:active {
+  background-color: #47494f;
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+button.colored {
+  color: white;
+  background-color: #40a2c9;
+}
+
+button.colored:hover {
+  background-color: #63bfe3;
+}
+
+button.small {
+  min-width: 1px;
+}
+
+/* Legacy desktop-app button class, kept so existing JSX needs no change:
+   flat Robledo button instead of the old button2.png image. */
 .buttonBg {
-  background: url("/assets/button2.png");
-  background-size: contain;
+  background-color: #4c4f53;
+  background-size: auto;
   background-position: center;
   background-repeat: no-repeat;
   text-align: center;
+  color: white;
+  border-radius: 3px;
 }
 
-input {
-  font-family: "Reim";
-  background: #00000081;
-  color: #dbd9d5;
-  font-size: 16px;
-  border: none;
-  &:disabled {
-    color: #fcfcfc4e;
-  }
-  &:focus {
-    outline: none;
-  }
-  &::-webkit-outer-spin-button,
-  &::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
+.buttonBg:hover {
+  background-color: #6e7177;
 }
 
-/* General scrollbar customization */
+/* Legacy desktop-app underline-button class: same flat Robledo button. */
+.btn-underline {
+  position: relative;
+}
+
+.btn-underline::before {
+  content: none;
+}
+
+input[type='text'],
+input[type='number'],
+select {
+  padding: 6px 10px;
+  outline: 0;
+  width: 250px;
+  max-width: 90%;
+  font: 14px 'Open Sans', sans-serif;
+  border: 1px solid #191919;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #191919;
+  color: #f2f2f2;
+  letter-spacing: 0.02em;
+}
+
+input[type='text']:hover,
+input[type='number']:hover,
+select:hover {
+  background-color: #222;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+select:focus {
+  border-color: #41d5ff;
+  box-shadow: #35a1c0 0 0 3px;
+}
+
+input[type='text'].error,
+input[type='number'].error,
+select.error {
+  box-shadow: #f88 0 0 3px;
+  border-color: red;
+}
+
+input[type='text'].small,
+input[type='number'].small,
+select.small {
+  width: 70px;
+}
+
+input[type='text'].medium,
+input[type='number'].medium,
+select.medium {
+  width: 130px;
+}
+
+input[type='text'].fw,
+input[type='number'].fw,
+select.fw {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+input:disabled {
+  color: #fcfcfc4e;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* General scrollbar customization (Robledo dark) */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
-/* Track - the background of the scrollbar */
 ::-webkit-scrollbar-track {
-  /* background-color: #1b1a1c; */
-  background: url("/assets/itemsBg/statsBg.png");
-  background-size: 10% 100%;
-  border: 1px solid #6f634b;
+  background-color: #1b1a1c;
+  border: 1px solid #2c2f34;
 }
 
-/* Thumb - the draggable part of the scrollbar */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    90deg,
-    rgba(247, 248, 223, 1) 50%,
-    rgba(0, 0, 0, 1) 100%
-  );
-
+  background-color: #4c4f53;
   border: 2px solid transparent;
   background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6e7177;
 }
 
 .fade-out {
@@ -119,46 +211,282 @@ input {
   }
 }
 
-/* Thumb on hover */
-/* ::-webkit-scrollbar-thumb:hover {
-  background: #777;
-} */
-
-.btn-underline::before {
-  position: absolute;
-  top: 0;
-  left: -10%;
-  content: "";
-  background: url("/assets/botoncito.png");
-  background-repeat: no-repeat;
-  background-size: 100% 10px;
-  background-position: 50% 90%;
-  width: 120%;
-  height: 100%;
-}
-
-.selected {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    background: url("/assets/botoncito.png");
-    background-repeat: no-repeat;
-    width: 159px;
-    height: 10px;
-    bottom: -5px;
-    left: 20.5px;
-  }
-}
-
+/* Selected gem slot highlight (EquippedGems): Robledo blue frame. */
 .selected-slot {
   position: absolute;
   pointer-events: none;
   width: 207px;
   height: 207px;
-  background: linear-gradient(#679aff, 1%, transparent);
-  border: 2px solid;
+  background: rgba(65, 213, 255, 0.08);
+  border: 2px solid #41d5ff;
   z-index: 10;
   border-radius: 2px;
   animation: hover-fade 1000ms ease-in alternate infinite;
+}
+
+@keyframes hover-fade {
+  0% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Robledo layout helpers */
+.wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hidden,
+.hide {
+  display: none !important;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mono {
+  font-family: monospace;
+  color: #888;
+}
+
+.container {
+  background-color: #2c2f34;
+  padding: 15px;
+  color: #f2f2f2;
+  border-radius: 5px;
+}
+
+.container.orange {
+  border-top: 2px solid #feb806;
+}
+
+.container.green {
+  border-top: 2px solid #9ac430;
+}
+
+.container.red {
+  border-top: 2px solid #fe5d05;
+}
+
+.container.blue {
+  border-top: 2px solid #40a2c9;
+}
+
+hr {
+  border: none;
+  border-top: 1px dotted #bbb;
+  margin: 15px 0;
+}
+
+h3 {
+  font-size: 13px;
+  padding: 10px 0;
+  font-weight: normal;
+  color: white;
+  text-align: center;
+  margin: 20px 0 0;
+}
+
+h3:before,
+h3:after {
+  content: '';
+  display: inline-block;
+  width: 130px;
+  height: 1px;
+  background-color: red;
+  vertical-align: middle;
+}
+
+h3:before {
+  margin-right: 5px;
+  background: linear-gradient(to right, transparent 0%, #818181 100%);
+}
+
+h3:after {
+  margin-left: 5px;
+  background: linear-gradient(to left, transparent 0%, #818181 100%);
+}
+
+h3.red:before {
+  background: linear-gradient(to right, transparent 0%, #e74c3c 100%);
+}
+
+h3.red:after {
+  background: linear-gradient(to left, transparent 0%, #e74c3c 100%);
+}
+
+h3.orange:before {
+  background: linear-gradient(to right, transparent 0%, #f39c12 100%);
+}
+
+h3.orange:after {
+  background: linear-gradient(to left, transparent 0%, #f39c12 100%);
+}
+
+h3.blue:before {
+  background: linear-gradient(to right, transparent 0%, #3498db 100%);
+}
+
+h3.blue:after {
+  background: linear-gradient(to left, transparent 0%, #3498db 100%);
+}
+
+h3.green:before {
+  background: linear-gradient(to right, transparent 0%, #25ba84 100%);
+}
+
+h3.green:after {
+  background: linear-gradient(to left, transparent 0%, #25ba84 100%);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+th {
+  text-align: left;
+  color: #d8d8d8;
+}
+
+.alert {
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.alert-info {
+  background-color: #2c2f34;
+  border-top: 2px solid #40a2c9;
+}
+
+.alert-danger {
+  color: #f39c12;
+}
+
+/* Drag and drop zone (Robledo #dragzone pattern) */
+#dragzone {
+  border: 2px dashed #bbb;
+  color: #bbb;
+  text-align: center;
+  border-radius: 8px;
+  position: relative;
+  transition: all 0.2s;
+  padding-bottom: 20px;
+  background-color: #222327;
+}
+
+#dragzone.dragging,
+body.dragging-files #dragzone {
+  border-color: #3498db;
+  color: #3498db;
+  background-color: #43454c;
+}
+
+#dragzone-message {
+  font-size: 180%;
+  margin: 60px 0;
+  line-height: 2;
+}
+
+#dragzone-message button {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  color: #f7e2b3;
+  font: inherit;
+  text-decoration: underline;
+  line-height: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+#dragzone-message button:hover {
+  cursor: pointer;
+  color: white;
+  background-color: transparent;
+}
+
+/* Footer (Robledo index h6 pattern) */
+#footer h6 {
+  font-size: 85%;
+  font-weight: normal;
+  text-align: center;
+  color: #696969;
+  line-height: 2;
+}
+
+#footer h6 a {
+  color: #999;
+  text-decoration: none;
+  border-bottom: 1px solid #555;
+}
+
+#footer h6 a:hover {
+  color: white;
+  border-color: #9cc933;
+}
+
+/* Robledo dialogs (MarcDialogs pattern, dark card) */
+.dialog-overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.dialog {
+  background-color: #45484f;
+  padding: 15px;
+  min-width: 360px;
+  max-width: 80%;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.5);
+  line-height: 1.8;
+}
+
+.buttons {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Responsive (Robledo breakpoints) */
+@media only screen and (max-width: 961px) {
+  .wrapper {
+    max-width: auto;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media only screen and (max-width: 721px) {
+  h3:before,
+  h3:after {
+    width: 40px;
+  }
+}
+
+@media only screen and (max-width: 481px) {
+  #the-editor {
+    font-size: 12px;
+  }
 }

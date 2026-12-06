@@ -48,7 +48,7 @@ function ChangeGemScreen({
       <div
         style={{
           position: "absolute",
-          background: "#000000cc",
+          background: "rgba(0, 0, 0, 0.7)",
           width: "100%",
           height: "calc(100vh - 111px)",
           zIndex: 999,

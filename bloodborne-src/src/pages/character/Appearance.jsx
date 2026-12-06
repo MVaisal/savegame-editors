@@ -3,20 +3,11 @@ import * as dialog from "@tauri-apps/plugin-dialog";
 
 function Appearance() {
   return (
-    <div
-      style={{
-        fontSize: "25px",
-        marginTop: "5px",
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
+    <div className="bb-char-row">
       <button
         className="buttonBg"
         style={{
           padding: "0 15px",
-          fontSize: "inherit",
-          backgroundSize: "100% 100%",
         }}
         onClick={async () => {
           try {
@@ -42,8 +33,6 @@ function Appearance() {
         className="buttonBg"
         style={{
           padding: "0 15px",
-          fontSize: "inherit",
-          backgroundSize: "100% 100%",
         }}
         onClick={async () => {
           try {

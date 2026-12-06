@@ -1,15 +1,12 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Item from "../../components/Item";
 import EditUpgrade from "../../components/EditUpgrade";
-import { ImagesContext } from "../../context/imagesContext";
 import EquippedGem from "./EquippedGem";
 import ChangeGemScreen from "./ChangeGemScreen";
 import WeaponStatsTable from "./WeaponStatsTable";
 
 function EquippedGems() {
-  const { images } = useContext(ImagesContext);
-
   const {
     state: { selected, isStorage },
   } = useLocation();
@@ -78,15 +75,7 @@ function EquippedGems() {
           }}
         />
       ) : null}
-      <div
-        style={{
-          gridColumn: "2/4",
-          display: "flex",
-          background: `url(${images.backgrounds["statsBg.png"].src})`,
-          backgroundSize: "cover",
-          overflow: "hidden",
-        }}
-      >
+      <div className="bb-page container bb-gems">
         {/* Weapon, gems and buttons */}
         <div
           style={{
@@ -94,7 +83,7 @@ function EquippedGems() {
             minWidth: 0,
             display: "flex",
             flexDirection: "column",
-            padding: "2rem",
+            padding: "1rem 0",
             overflowY: "auto",
           }}
         >

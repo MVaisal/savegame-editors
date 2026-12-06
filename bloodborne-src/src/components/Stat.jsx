@@ -8,14 +8,7 @@ function Stat({ stat, editedStats, setEditedStats, width }) {
   }, [stat, editedStats]);
 
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        paddingRight: 5,
-        borderBottom: "1px solid #6b5f49",
-      }}
-    >
+    <div className="bb-row">
       <img
         width={32}
         height={32}
@@ -35,7 +28,6 @@ function Stat({ stat, editedStats, setEditedStats, width }) {
           type="number"
           style={{
             textAlign: "right",
-            background: "none",
           }}
           min={0}
           value={value}
