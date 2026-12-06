@@ -10,23 +10,14 @@ function IszGlitch() {
   }, []);
 
   return (
-    <div
-      style={{
-        fontSize: "25px",
-        marginTop: "5px",
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
+    <div className="bb-char-row">
       <span>
         Isz status: {isz.map((x) => x.toString(16).toUpperCase()).join(" ")}
       </span>
       <button
         style={{
           width: "174px",
-          fontSize: "25px",
           padding: "0 15px",
-          backgroundSize: "100% 100%",
         }}
         className="buttonBg"
         onClick={async () => {

@@ -27,23 +27,16 @@ function Playtime({ ms, setMs }) {
   }
 
   return (
-    <div
-      id="playtime"
-      style={{
-        fontSize: "25px",
-        marginTop: "5px",
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
+    <div id="playtime" className="bb-char-row">
       <span>Playtime:</span>
       <div
         style={{
           width: "174px",
-          fontSize: "25px",
           display: "flex",
           justifyContent: "space-evenly",
-          background: "#00000081",
+          background: "#191919",
+          border: 0,
+          borderRadius: "4px",
         }}
       >
         <input

@@ -101,14 +101,7 @@ function Inventory({ inv, isStorage }) {
         />
       ) : null}
       {/* Inventory */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "start",
-        }}
-        ref={inventoryRef}
-      >
+      <div className="inventory-list" ref={inventoryRef}>
         <FilterButtons selectedFilter={selectedFilter} />
         <FilterComponent
           inventory={inv}
@@ -118,7 +111,7 @@ function Inventory({ inv, isStorage }) {
       </div>
       {/* Right side buttons */}
       <div className="editButtons">
-        <span style={{ fontSize: "1.2rem" }}>Item quantity:</span>
+        <span>Item quantity:</span>
         <div className="editQuantity">
           <input
             type="number"
@@ -176,7 +169,7 @@ function Inventory({ inv, isStorage }) {
             Set
           </button>
         </div>
-        <span style={{ fontSize: "1.2rem" }}>Weapon level:</span>
+        <span>Weapon level:</span>
         <div className="editQuantity">
           <input
             type="number"

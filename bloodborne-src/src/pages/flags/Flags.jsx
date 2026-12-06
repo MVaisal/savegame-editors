@@ -36,28 +36,14 @@ async function enableMp() {
 
 function Flags() {
   return (
-    <div
-      style={{
-        gridColumn: "2/4",
-        display: "grid",
-        gridTemplateRows: "minmax(370px, 60vh)",
-        gridTemplateColumns: "50%",
-        // gap: "5rem",
-        alignContent: "center",
-        // alignItems: "center",
-        justifyContent: "center",
-        // background: `url(${images.backgrounds["statsBg.png"].src})`,
-        backgroundSize: "cover",
-        position: "relative",
-      }}
-    >
+    <div className="bb-page container">
+      <h3>Flags</h3>
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-start",
           gap: "2rem",
-
           overflowY: "auto",
           overflowX: "visible",
           height: "100%",

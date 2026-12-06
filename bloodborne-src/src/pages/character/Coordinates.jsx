@@ -1,17 +1,9 @@
 function Coordinates({ coordinates: { x, y, z }, setCoordinates }) {
   return (
-    <div
-      style={{
-        fontSize: "25px",
-        marginTop: "5px",
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
+    <div className="bb-char-row">
       <span>Coordinates:</span>
       <div
         style={{
-          fontSize: "25px",
           display: "flex",
           gap: "5px",
         }}

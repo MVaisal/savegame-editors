@@ -18,14 +18,7 @@ function Boss({ boss, onChange }) {
   }
 
   return (
-    <div
-      style={{
-        width: "100%",
-        display: "flex",
-        justifyContent: "space-between",
-        borderBottom: "1px solid #6b5f49",
-      }}
-    >
+    <div className="bb-row">
       <span>{name}:</span>
       <div className="select-wrapper">
         <select

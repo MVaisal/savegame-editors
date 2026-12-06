@@ -10,8 +10,8 @@ function Row({ index, style, ariaAttributes, options, onSelect }) {
       {...ariaAttributes}
       style={{
         ...style,
-        background: "black",
-        borderBottom: "1px solid #444",
+        background: "#191919",
+        borderBottom: "1px solid #3a3d42",
         fontSize: "16px",
         display: "flex",
         alignItems: "center",
@@ -118,8 +118,8 @@ function SelectSearch({
               ? dropdownRef.current.offsetWidth
               : "100%",
             zIndex: 9999,
-            background: "black",
-            border: "1px solid #444",
+            background: "#191919",
+            border: "1px solid #3a3d42",
             boxShadow: "0px 4px 12px rgba(0,0,0,0.5)",
           }}
         >

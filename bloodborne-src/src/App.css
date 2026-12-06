@@ -6,64 +6,222 @@
   margin: 0;
 }
 
+/* Kept for the item-row canvas text (useDraw.js draws item names with
+   this face); page chrome uses Open Sans from index.css. */
 @font-face {
   font-family: "Reim";
   src: url("/fonts/A-OTF-ReimPr6-Medium.otf");
 }
 
 .App {
-  display: flex;
-  flex-direction: column;
   position: relative;
-  background-image: url("/assets/bg.png");
-  background-size: cover;
-  background-position: center;
   min-height: 100vh;
-  height: 100%;
-  font-family: "Reim";
-  font-size: clamp(16px, calc(16px + 1vw), 30px);
-  color: #dbd9d5;
-  overflow: hidden;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  color: #f2f2f2;
 }
 
 #root {
   height: 100%;
 }
 
-.nav {
-  background-color: #000000a1;
-  padding: 1.5rem;
+/* Fixed header (Robledo #header pattern) */
+#header {
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
+  z-index: 100;
+}
+
+#header-top {
+  background-color: #34373c;
+  padding: 15px 0;
+}
+
+#header h1 img {
+  width: 24px;
+  vertical-align: middle;
+}
+
+#header h1 {
+  font-size: 140%;
+  margin: 0;
+  display: inline-block;
+}
+
+#header h1 small {
+  color: #717377;
+  font-size: 60%;
+}
+
+#toolbar {
+  margin-top: 10px;
+}
+
+.header-buttons {
+  font-size: 85%;
+}
+
+.header-buttons a {
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid #5d5f63;
+  margin-right: 10px;
+}
+
+.header-buttons a:hover {
+  border-color: #41d5ff;
+}
+
+.header-buttons .file-name {
+  color: #d8d8d8;
+  margin: 0 10px;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Editor tab strip (Robledo #toolbar #nav pattern): horizontal buttons
+   under the fixed header, one per edit page. */
+#nav {
   display: flex;
-  color: #9d9d9d;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#nav .nav-link {
+  display: inline-block;
+  font-size: 100%;
+  min-width: 0;
+  border-radius: 3px;
+  border: 0;
+  padding: 8px 16px;
+  margin: 0;
+  background-color: #4c4f53;
+  color: white;
+  text-decoration: none;
+  transition: background-color 0.15s;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+#nav .nav-link:hover {
+  background-color: #6e7177;
+}
+
+#nav .nav-link.selected {
+  background-color: #40a2c9;
+}
+
+#nav .nav-link.selected:hover {
+  background-color: #63bfe3;
 }
 
 main {
   position: relative;
-  display: grid;
-  height: 100%;
-  overflow: hidden;
 }
 
-.inventory-btn {
-  background-size: 100% 100% !important;
-  width: 200px;
-  &:not(:first-of-type) {
-    margin-top: 10px;
+/* Splash shown while item images load (Main.jsx). */
+.bb-splash {
+  transition: opacity;
+  background: #141518;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+}
+
+.bb-startup {
+  margin-top: 15px;
+}
+
+.bb-startup .container {
+  margin-top: 15px;
+}
+
+/* Editor pages: stacked Robledo panels. */
+.bb-page {
+  margin-top: 15px;
+}
+
+.bb-page h3:first-child {
+  margin-top: 0;
+}
+
+.bb-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 2rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.bb-bosses-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 5rem;
+  place-items: center;
+  padding: 1rem 0;
+}
+
+/* Equipped Gems page: weapon + gem slots on top, weapon stats table
+   as a stacked panel below (Robledo stacked panels). */
+.bb-gems {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media only screen and (max-width: 721px) {
+  .bb-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bb-bosses-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem 0;
   }
 }
 
-#sideBar {
-  padding-top: 3rem;
-  text-align: center;
-  background-color: #000000a2;
-  height: 100%;
-  ul {
-    list-style: none;
-    li a {
-      cursor: pointer;
-      margin-bottom: 1rem;
-    }
+.bb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid #3a3d42;
+  padding: 6px 0;
+}
+
+.inventory-btn {
+  width: 200px;
+}
+
+.inventory-btn:not(:first-of-type) {
+  margin-top: 10px;
+}
+
+@media only screen and (max-width: 721px) {
+  #header .row {
+    justify-content: center;
+    text-align: center;
+  }
+
+  #nav {
+    justify-content: center;
+  }
+
+  .inventory-btn {
+    width: 100%;
   }
 }

@@ -1,14 +1,26 @@
+/* Character page selects — Robledo input style. */
 select {
   display: block;
   appearance: none;
-  background-color: #00000081;
-  color: #dbd9d5;
+  background-color: #191919;
+  color: #f2f2f2;
   font-family: inherit;
-  font-size: 1rem;
-  padding: 10px;
+  font-size: 14px;
+  padding: 6px 10px;
   padding-right: 30px;
-  border: none;
+  border: 1px solid #191919;
+  border-radius: 4px;
   cursor: pointer;
+}
+
+select:hover {
+  background-color: #222;
+}
+
+select:focus {
+  border-color: #41d5ff;
+  box-shadow: #35a1c0 0 0 3px;
+  outline: 0;
 }
 
 .select-wrapper {
@@ -30,4 +42,20 @@ select {
 
 option {
   cursor: pointer;
+}
+
+/* Character rows (name, death count, currency, appearance, Isz,
+   playtime, coordinates, teleport): Robledo .row with a divider. */
+.bb-char-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+  padding: 6px 0;
+  border-bottom: 1px solid #3a3d42;
+}
+
+#characterData .bb-char-row:last-child {
+  border-bottom: none;
 }
