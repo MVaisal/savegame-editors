@@ -1,0 +1,110 @@
+name: Build Bloodborne web editor
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bloodborne-web, master]
+    paths:
+      - 'bloodborne-src/**'
+      - '.github/workflows/build-bloodborne.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-bloodborne
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout savegame-editors (triggering branch)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Checkout binary assets from Bloodborne-save-editor
+        uses: actions/checkout@v4
+        with:
+          repository: MVaisal/Bloodborne-save-editor
+          ref: web-frontend-kiko
+          path: _assets-src
+
+      - name: Copy binary assets into bloodborne-src
+        run: |
+          rm -rf bloodborne-src/public
+          cp -a _assets-src/public bloodborne-src/public
+          mkdir -p bloodborne-src/tests/fixtures
+          cp _assets-src/src-tauri/saves/testsave0 bloodborne-src/tests/fixtures/testsave0
+
+      - name: Setup Rust (stable, wasm32 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+
+      - name: Build WASM core
+        working-directory: bloodborne-src
+        run: bash scripts/build-wasm.sh
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: bloodborne-src/package-lock.json
+
+      - name: Install dependencies
+        working-directory: bloodborne-src
+        run: npm ci
+
+      - name: Smoke test (must pass before building/publishing)
+        working-directory: bloodborne-src
+        run: node scripts/smoke-web.mjs
+
+      - name: Build web editor
+        working-directory: bloodborne-src
+        run: npm run build:web
+
+      - name: Setup Python for thumbnail
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install Pillow
+        run: python -m pip install --quiet Pillow
+
+      - name: Create bloodborne/thumb.jpg
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          icon = Image.open('_assets-src/assets/icon.png').convert('RGBA')
+          icon = icon.resize((192, 192), Image.LANCZOS)
+          canvas = Image.new('RGB', (384, 192), (0x25, 0x25, 0x25))
+          canvas.paste(icon, ((384 - 192) // 2, 0), icon)
+          canvas.save('bloodborne/thumb.jpg', 'JPEG', quality=90)
+          PY
+
+      - name: Copy build output into bloodborne/
+        run: |
+          mkdir -p bloodborne
+          find bloodborne -mindepth 1 -maxdepth 1 ! -name 'LICENSE' ! -name 'SOURCE.md' ! -name 'thumb.jpg' -exec rm -rf {} +
+          cp -a bloodborne-src/dist-web/. bloodborne/
+
+      - name: Commit and push build output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bloodborne
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Build Bloodborne web editor from bloodborne-src"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
