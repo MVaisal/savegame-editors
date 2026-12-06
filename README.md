@@ -2,6 +2,7 @@
 A compilation of console savegame editors made with HTML5 technologies.
 
 It can edit a few bits in the following games:
+ * Bloodborne (PS4 / shadPS4)
  * The Legend of Zelda: Tears of the Kingdom (Switch)
  * The Legend of Zelda: Breath of the wild (Wii U / Switch)
  * Super Smash Bros. Ultimate (Switch)
