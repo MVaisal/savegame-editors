@@ -1,0 +1,6 @@
+target/
+node_modules/
+dist-web/
+src/wasm-pkg/*.wasm
+public/
+tests/fixtures/
